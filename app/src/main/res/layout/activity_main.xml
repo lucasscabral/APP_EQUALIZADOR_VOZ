@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/txtStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Pronto"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:contentDescription="Status do reconhecimento e da sintese de voz"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+    <EditText
+        android:id="@+id/editTextTexto"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:hint="Diga algo (ou digite aqui)..."
+        android:inputType="textMultiLine|textCapSentences"
+        android:gravity="top|start"
+        android:minLines="6"
+        android:padding="12dp"
+        android:background="@android:drawable/edit_text"
+        android:contentDescription="Campo com o texto reconhecido ou digitado"
+        app:layout_constraintTop_toBottomOf="@+id/txtStatus"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/guidelineButtonsTop"
+        />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineButtonsTop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.70"
+        />
+
+    <LinearLayout
+        android:id="@+id/rowButtons"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        app:layout_constraintTop_toTopOf="@+id/guidelineButtonsTop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        >
+        <Button
+            android:id="@+id/btnFalar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Falar"
+            android:contentDescription="Iniciar ou parar o reconhecimento de voz"
+            />
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnOuvir"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ouvir"
+            android:contentDescription="Ler o texto em voz alta"
+            />
+        <Button
+            android:id="@+id/btnConfiguracao"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/baseline_settings_24"
+            android:contentDescription="Configuração de reconhecimento de voz"
+            />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/rowOptions"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@+id/rowButtons"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"
+        >
+
+        <Switch
+            android:id="@+id/switchAutoOuvir"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Auto-ouvir após reconhecer"
+            android:contentDescription="Ativar para o app falar automaticamente
+após o texto"
+            />
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnLimpar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="Limpar o texto do campo"
+            android:text="Limpar"
+            />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textHintPermissao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Dica: Toque em falar e conceda a permissão de microfone"
+        android:textSize="12dp"
+        android:textColor="#666666"
+        app:layout_constraintTop_toBottomOf="@+id/rowOptions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="8dp"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
